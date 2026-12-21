@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NUA — fragrâncias para cada versão de si</title><meta name="description" content="NUA — géis de banho com fragrâncias para cada versão de si.">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Arial,Helvetica,sans-serif;color:#0d1b24;background:#f3f3f3;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;color:#fff;background:linear-gradient(#0d1b2488,transparent)}
+.logo{font-size:30px;font-weight:900;letter-spacing:8px}nav{display:none;gap:22px;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+@media(min-width:760px){nav{display:flex}}
+.icone{background:none;border:0;color:#fff;font-size:22px;position:relative}.badge[hidden]{display:none}.badge{position:absolute;top:-8px;right:-10px;background:#f73536;color:#fff;border-radius:50%;width:19px;height:19px;font-size:11px;display:grid;place-items:center}
+.hero{min-height:100svh;background:url(assets/hero.webp) center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:110px 22px 44px;color:#fff;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#0d1b24cc)}
+.hero>*{position:relative}.hero h1{font-size:clamp(44px,13vw,92px);line-height:.98;text-transform:uppercase;font-weight:900;letter-spacing:-1px}
+.hero p{font-size:18px;margin:16px 0 22px;max-width:520px}.btn{display:inline-block;background:#fff;color:#0d1b24;border:0;border-radius:999px;padding:15px 26px;font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:13px}
+.btn.escuro{background:#0d1b24;color:#fff}.desliza{margin-top:26px;font-size:12px;letter-spacing:3px;text-transform:uppercase;opacity:.85}
+.cena{padding:64px 22px;display:grid;gap:24px;align-items:center}.cena .vert{writing-mode:vertical-rl;letter-spacing:10px;font-weight:900;font-size:15px}
+.cena h2{font-size:clamp(38px,11vw,72px);line-height:1;text-transform:uppercase;font-weight:900}.cena p{font-size:17px;line-height:1.55;max-width:520px;margin:14px 0 20px}
+.cena img{width:min(320px,80vw);justify-self:center;filter:drop-shadow(0 24px 24px #0003)}
+@media(min-width:760px){.cena{grid-template-columns:auto 1fr 1fr;padding:90px 7vw}}
+.s1{background:#dff2f7}.s2{background:#e7ead9}.s3{background:#f3ded2}.s4{background:#f7e3c8}.s5{background:#e4def5}
+.loja{padding:70px 20px;background:#fff}.loja h2{font-size:clamp(34px,10vw,64px);text-transform:uppercase;font-weight:900;line-height:1.02}
+.filtros{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0}.filtros button{border:1.5px solid #0d1b24;background:#fff;border-radius:999px;padding:9px 17px;font-weight:700}
+.filtros button.ativo{background:#0d1b24;color:#fff}
+.grelha{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(min-width:900px){.grelha{grid-template-columns:repeat(4,1fr)}}
+.card{background:#f3f3f3;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px}.card img{width:100%;height:190px;object-fit:contain}
+.card .tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#004b8d;font-weight:800}.card h3{font-size:18px;line-height:1.2}.card p{font-size:13.5px;color:#445;line-height:1.45;flex:1}
+.preco{font-weight:900;font-size:18px}.antes{text-decoration:line-through;color:#889;font-weight:400;font-size:14px;margin-right:7px}.off{color:#f73536;font-size:13px;font-weight:800}
+.card button{background:#0d1b24;color:#fff;border:0;border-radius:999px;padding:12px;font-weight:800}
+.fluxo{background:#0d1b24;color:#fff;text-align:center;padding:80px 20px}.fluxo h2{font-size:clamp(40px,12vw,84px);text-transform:uppercase;font-weight:900;line-height:1;letter-spacing:2px}
+footer{background:#0d1b24;color:#fff;padding:54px 22px 30px;border-top:1px solid #ffffff22}footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:28px 0}
+footer h4{letter-spacing:3px;font-size:12px;margin-bottom:13px}footer li{list-style:none;margin:9px 0;opacity:.85}footer ul{padding:0}
+footer .grande{font-size:clamp(70px,22vw,190px);font-weight:900;letter-spacing:14px;line-height:1;text-align:center;opacity:.16}
+.modal{position:fixed;inset:0;background:#0d1b24aa;z-index:80;display:none;place-items:end center}.modal.aberto{display:grid}
+.folha{background:#fff;width:100%;max-width:560px;max-height:92svh;overflow:auto;border-radius:26px 26px 0 0;padding:26px}
+.folha h3{font-size:26px;margin-bottom:8px}.folha img{width:100%;height:240px;object-fit:contain}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}input,select,textarea{width:100%;padding:13px;border:1.5px solid #ccd;border-radius:13px;font:inherit}
+.fechar{float:right;background:#eee;border:0;border-radius:50%;width:36px;height:36px;font-size:17px}
+.linha{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #eee}
+.chat{position:fixed;right:16px;bottom:16px;z-index:70;background:#0d1b24;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;box-shadow:0 10px 26px #0005}
+.msg{background:#eef3f6;border-radius:14px;padding:10px 13px;margin:8px 0}.msg.loja{background:#dff2f7;text-align:right}
+.aviso{background:#fff4d6;border-radius:13px;padding:12px;margin:14px 0;font-size:14px}
+</style></head><body>
+<header><a class="logo" href="#" id="marca">NUA</a><nav><a href="#loja">Comprar tudo</a><a href="#rituais">Rituais</a><a href="#sobre">Sobre nós</a></nav>
+<div><button class="icone" onclick="abrirConta()" aria-label="Entrar">◯</button> <button class="icone" onclick="abrirSaco()" aria-label="Saco">👜<span class="badge" id="badge" hidden>0</span></button></div></header>
+
+<section class="hero" id="hero"><h1 id="heroTitulo">Sinta a água abraçar-lhe. A espuma envolver-lhe. A fragrância elevar-lhe.</h1>
+<p id="heroTexto">Cada banho molda uma nova versão de si.</p>
+<div><a class="btn" href="#loja">Explorar produtos</a><div class="desliza">Deslize para baixo ↓</div></div></section>
+
+<div id="rituais"></div>
+
+<section class="loja" id="loja"><h2>Quem quer ser hoje?</h2>
+<div class="filtros" id="filtros"></div><div class="grelha" id="grelha"></div></section>
+
+<section class="fluxo" id="sobre"><h2>Abrace o seu fluxo</h2><p style="margin:18px auto 24px;max-width:520px;line-height:1.6" id="sobreTexto">Cinco fragrâncias, cinco versões de si. Escolha pelo dia que quer ter.</p>
+<a class="btn" href="#loja">Comprar tudo</a></section>
+
+<footer><div class="cols">
+<div><h4>COMPRAR</h4><ul id="footProdutos"></ul></div>
+<div><h4>APOIO</h4><ul><li><a href="#" onclick="ajuda('Termos');return false">Termos de serviço</a></li><li><a href="#" onclick="ajuda('Privacidade');return false">Política de privacidade</a></li><li><a href="#" onclick="ajuda('Entregas');return false">Política de entregas</a></li><li><a href="#" onclick="ajuda('Devoluções');return false">Devoluções e reembolsos</a></li></ul></div>
+<div><h4>SABER MAIS</h4><ul><li><a href="#sobre">Sobre nós</a></li></ul></div>
+<div><h4>FALE CONNOSCO</h4><ul><li><a id="waLink" href="#" target="_blank">WhatsApp</a></li><li><a href="#" onclick="abrirChat();return false">Chat da loja</a></li></ul></div></div>
+<div class="grande" id="marcaGrande">NUA</div><p style="text-align:center;opacity:.7" id="copy">© 2026 NUA. Todos os direitos reservados.</p></footer>
+
+<button class="chat" onclick="abrirChat()">Chat</button>
+<div class="modal" id="modal"><div class="folha" id="folha"></div></div>
+
+<script>
+const PADRAO={marca:"NUA",whatsapp:"840000000",taxa:150,heroTitulo:"Sinta a água abraçar-lhe. A espuma envolver-lhe. A fragrância elevar-lhe.",heroTexto:"Cada banho molda uma nova versão de si.",sobreTexto:"Cinco fragrâncias, cinco versões de si. Escolha pelo dia que quer ter.",heroImg:"assets/hero.webp",
+rituais:[
+ {nome:"O Desporto",vert:"DESPORTO",classe:"s1",img:"assets/desporto.png",titulo:"Gel de banho anti-bronzeado",texto:"Uma explosão refrescante de niacinamida e pantenol (vitamina B5), pele radiante e fresca, com o aroma persistente de menta gelada e citrinos."},
+ {nome:"A Sábia",vert:"SÁBIA",classe:"s2",img:"assets/sabia.png",titulo:"Gel de banho limpeza profunda",texto:"Um ritual purificante de argila azul e chá verde, pele limpa e equilibrada, com o aroma quente e terroso de oud."},
+ {nome:"A Rebelde",vert:"REBELDE",classe:"s3",img:"assets/rebelde.png",titulo:"Gel de banho esfoliante",texto:"Uma mistura rebelde de ativos clarificantes, esfoliantes e ácido salicílico, envolvida no aroma fumado de couro picante."},
+ {nome:"A Amante",vert:"AMANTE",classe:"s4",img:"assets/amante.png",titulo:"Gel de banho brilho",texto:"Um elixir dourado de nutrição e brilho, envolvido no aroma quente de sândalo, pele macia e luminosa."},
+ {nome:"A Sonhadora",vert:"SONHADORA",classe:"s5",img:"assets/sonhadora.png",titulo:"Gel de banho espuma hidratante",texto:"Uma infusão delicada de hidratação profunda e nutrição, com o aroma característico de bergamota."}],
+produtos:[
+ {id:1,nome:"Todas as versões de si",tag:"Pacote de 5",cat:"Pacotes",preco:1850,antes:2200,img:"assets/pacote5.png",desc:"5 fragrâncias de luxo: limpeza profunda, brilho, esfoliante, hidratante e anti-bronzeado."},
+ {id:2,nome:"Muitas versões de si",tag:"Pacote de 4",cat:"Pacotes",preco:1450,antes:1650,img:"assets/pacote4.png",desc:"4 fragrâncias de luxo: limpeza profunda, brilho, esfoliante e anti-bronzeado."},
+ {id:3,nome:"Trio da transformação",tag:"Pacote de 3",cat:"Pacotes",preco:1150,antes:1250,img:"assets/pacote3.png",desc:"3 fragrâncias duradouras: sândalo sensual, couro picante e oud terroso."},
+ {id:4,nome:"A Sonhadora",tag:"Espuma hidratante",cat:"Individuais",preco:550,antes:0,img:"assets/sonhadora.png",desc:"Fragrância misteriosa de bergamota. Hidratação profunda e duradoura."},
+ {id:5,nome:"A Amante",tag:"Brilho",cat:"Individuais",preco:450,antes:0,img:"assets/amante.png",desc:"Fragrância de sândalo sensual. Limpeza profunda e luminosidade."},
+ {id:6,nome:"A Rebelde",tag:"Esfoliante",cat:"Individuais",preco:420,antes:0,img:"assets/rebelde.png",desc:"Fragrância de couro picante. Ajuda a controlar a acne do corpo."},
+ {id:7,nome:"A Sábia",tag:"Limpeza profunda",cat:"Individuais",preco:390,antes:0,img:"assets/sabia.png",desc:"Fragrância de oud terroso. Gel de banho para pele limpa."},
+ {id:8,nome:"O Desporto",tag:"Anti-bronzeado",cat:"Individuais",preco:350,antes:0,img:"assets/desporto.png",desc:"Fragrância de menta desportiva. Fórmula anti-bronzeado avançada."}]};
+let C=JSON.parse(localStorage.getItem("nua_conteudo")||"null")||structuredClone(PADRAO);
+let saco=JSON.parse(localStorage.getItem("nua_saco")||"[]"), filtro="Todos";
+const mt=v=>v.toLocaleString("pt-MZ")+" MT", $=id=>document.getElementById(id);
+function aplicar(){ $("marca").textContent=C.marca;$("marcaGrande").textContent=C.marca;$("copy").textContent="© 2026 "+C.marca+". Todos os direitos reservados.";
+ $("heroTitulo").textContent=C.heroTitulo;$("heroTexto").textContent=C.heroTexto;$("sobreTexto").textContent=C.sobreTexto;
+ $("hero").style.backgroundImage="url("+C.heroImg+")"; $("waLink").href="https://wa.me/258"+String(C.whatsapp).replace(/\D/g,"");
+ $("rituais").innerHTML=C.rituais.map((r,i)=>`<section class="cena ${r.classe}"><div class="vert">${r.vert}</div><div><h2>${r.nome}</h2><h3 style="margin-top:8px">${r.titulo}</h3><p>${r.texto}</p><button class="btn escuro" onclick="verProduto(${[8,7,6,5,4][i]||4})">Comprar</button></div><img src="${r.img}" alt="${r.nome}"></section>`).join("");
+ const cats=["Todos",...new Set(C.produtos.map(p=>p.cat))];
+ $("filtros").innerHTML=cats.map(c=>`<button class="${c===filtro?'ativo':''}" onclick="filtro='${c}';aplicar()">${c}</button>`).join("");
+ $("grelha").innerHTML=C.produtos.filter(p=>filtro==="Todos"||p.cat===filtro).map(p=>`<article class="card"><img src="${p.img}" alt="${p.nome}" onclick="verProduto(${p.id})"><span class="tag">${p.tag}</span><h3>${p.nome}</h3><p>${p.desc}</p><div class="preco">${p.antes?`<span class="antes">${mt(p.antes)}</span>`:""}${mt(p.preco)} ${p.antes?`<span class="off">${Math.round((1-p.preco/p.antes)*100)}% OFF</span>`:""}</div><button onclick="juntar(${p.id})">Juntar ao saco</button></article>`).join("");
+ $("footProdutos").innerHTML=C.produtos.slice(3).map(p=>`<li><a href="#loja" onclick="verProduto(${p.id})">${p.nome}</a></li>`).join("");
+ const n=saco.reduce((a,i)=>a+i.qtd,0); $("badge").hidden=!n; $("badge").textContent=n;}
+function guardarSaco(){localStorage.setItem("nua_saco",JSON.stringify(saco));aplicar()}
+function juntar(id){const i=saco.find(x=>x.id===id); i?i.qtd++:saco.push({id,qtd:1}); guardarSaco(); abrirSaco()}
+function modal(html){$("folha").innerHTML='<button class="fechar" onclick="fechar()">×</button>'+html;$("modal").classList.add("aberto")}
+function fechar(){$("modal").classList.remove("aberto")}
+$("modal").onclick=e=>{if(e.target.id==="modal")fechar()};
+function verProduto(id){const p=C.produtos.find(x=>x.id===id); if(!p)return;
+ modal(`<img src="${p.img}"><span class="tag" style="color:#004b8d;font-weight:800;letter-spacing:2px;font-size:11px">${p.tag.toUpperCase()}</span><h3>${p.nome}</h3><p style="line-height:1.55;color:#445">${p.desc}</p><p class="preco" style="margin:14px 0">${p.antes?`<span class="antes">${mt(p.antes)}</span>`:""}${mt(p.preco)}</p><button class="btn escuro" style="width:100%" onclick="juntar(${p.id})">Juntar ao saco</button>`)}
+function total(){return saco.reduce((a,i)=>a+(C.produtos.find(p=>p.id===i.id)?.preco||0)*i.qtd,0)}
+function abrirSaco(){ if(!saco.length)return modal("<h3>O seu saco está vazio.</h3><p style='margin:12px 0'>Escolha a sua versão de hoje.</p><a class='btn escuro' href='#loja' onclick='fechar()'>Comprar tudo</a>");
+ modal(`<h3>Saco</h3>${saco.map(i=>{const p=C.produtos.find(x=>x.id===i.id);return `<div class="linha"><span>${p.nome} × ${i.qtd}</span><b>${mt(p.preco*i.qtd)}</b></div>`}).join("")}
+ <div class="linha"><span>Entrega</span><b>${mt(+C.taxa)}</b></div><div class="linha"><span>Total</span><b>${mt(total()+ +C.taxa)}</b></div>
+ <form onsubmit="encomendar(event)"><label>Nome</label><input name="nome" required><label>Telefone / M-Pesa</label><input name="telefone" required placeholder="84 000 0000">
+ <label>Forma de pagamento</label><select name="forma"><option>Pagamento no site (M-Pesa)</option><option>Pagamento na entrega</option><option>Reservar e confirmar</option></select>
+ <button class="btn escuro" style="width:100%;margin-top:18px">Confirmar encomenda</button></form>`)}
+async function encomendar(e){e.preventDefault();const f=new FormData(e.target),dados=Object.fromEntries(f);
+ const pedidos=JSON.parse(localStorage.getItem("nua_pedidos")||"[]"),clientes=JSON.parse(localStorage.getItem("nua_clientes")||"[]");
+ pedidos.push({tipo:"Encomenda",...dados,total:total()+ +C.taxa,itens:saco,estado:"Novo",data:new Date().toISOString()});
+ if(!clientes.some(c=>c.telefone===dados.telefone))clientes.push({nome:dados.nome,telefone:dados.telefone});
+ localStorage.setItem("nua_pedidos",JSON.stringify(pedidos));localStorage.setItem("nua_clientes",JSON.stringify(clientes));
+ if(dados.forma.startsWith("Pagamento no site")){
+   try{const r=await fetch("/api/checkout-stk",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:dados.telefone,amount:total()+ +C.taxa,description:"Encomenda "+C.marca})});
+   const j=await r.json().catch(()=>({})); modal(`<h3>Encomenda registada</h3><div class="aviso">${j.message||"Pagamento ainda não ligado neste servidor."}</div><p>Guardámos o seu pedido. A loja confirma consigo.</p>`);
+   }catch(_){modal("<h3>Encomenda registada</h3><div class='aviso'>Pagamento ainda não ligado neste servidor.</div><p>Guardámos o seu pedido. A loja confirma consigo.</p>")}
+ }else modal("<h3>Obrigado!</h3><p style='margin-top:10px;line-height:1.55'>Encomenda registada. A loja vai confirmar consigo pelo telefone.</p>");
+ saco=[];guardarSaco();}
+function abrirConta(){modal(`<h3>Entrar</h3><form onsubmit="event.preventDefault();fechar();alert('Bem-vindo à '+C.marca+'!')"><label>Telefone</label><input required placeholder="84 000 0000"><button class="btn escuro" style="width:100%;margin-top:16px">Entrar</button></form>`)}
+function ajuda(t){modal(`<h3>${t}</h3><p style="margin-top:12px;line-height:1.6">Informação editável pela loja no painel de administração. Fale connosco pelo WhatsApp ou pelo chat para qualquer dúvida.</p>`)}
+function abrirChat(){const msgs=JSON.parse(localStorage.getItem("nua_chat")||"[]");
+ modal(`<h3>Chat da loja</h3><div>${msgs.map(m=>`<div class="msg ${m.de}">${m.texto}</div>`).join("")||"<p style='color:#667'>Olá! Como podemos ajudar?</p>"}</div>
+ <form onsubmit="enviarChat(event)"><label>Mensagem</label><input name="texto" required><button class="btn escuro" style="width:100%;margin-top:14px">Enviar</button></form>`)}
+function enviarChat(e){e.preventDefault();const t=new FormData(e.target).get("texto");const msgs=JSON.parse(localStorage.getItem("nua_chat")||"[]");
+ msgs.push({de:"cliente",texto:t,data:new Date().toISOString()});localStorage.setItem("nua_chat",JSON.stringify(msgs));abrirChat()}
+aplicar();
+</script></body></html>
