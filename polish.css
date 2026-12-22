@@ -10,3 +10,7 @@ input,textarea,select{background:#f2f7f3!important;color:#142019!important;borde
 button,.btn{border:0!important;border-radius:999px!important}
 p,li{line-height:1.65}
 h1{color:#0b3d2c!important;text-shadow:0 0 26px rgba(255,255,255,.95)!important}
+
+.hero:before{background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,.94) 78%)!important}
+.hero p,.hero small{color:#223129!important}
+header button{color:#0b3d2c!important}
