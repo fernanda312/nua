@@ -85,7 +85,7 @@ let C=JSON.parse(localStorage.getItem("nua_conteudo")||"null")||structuredClone(
 let saco=JSON.parse(localStorage.getItem("nua_saco")||"[]"), filtro="Todos";
 const mt=v=>v.toLocaleString("pt-MZ")+" MT", $=id=>document.getElementById(id);
 function aplicar(){ $("marca").textContent=C.marca;$("marcaGrande").textContent=C.marca;$("copy").textContent="© 2026 "+C.marca+". Todos os direitos reservados.";
- $("heroTitulo").textContent=C.heroTitulo;$("heroTexto").textContent=C.heroTexto;$("sobreTexto").textContent=C.sobreTexto;
+ $("heroTitulo").textContent=C.heroTitulo; $("sobreTexto").textContent=C.sobreTexto;
  $("hero").style.backgroundImage="url("+C.heroImg+")"; $("waLink").href="https://wa.me/258"+String(C.whatsapp).replace(/\D/g,"");
  $("rituais").innerHTML=C.rituais.map((r,i)=>`<section class="cena ${r.classe}"><div class="vert">${r.vert}</div><div><h2>${r.nome}</h2><h3 style="margin-top:8px">${r.titulo}</h3><p>${r.texto}</p><button class="btn escuro" onclick="verProduto(${[8,7,6,5,4][i]||4})">Comprar</button></div><img src="${r.img}" alt="${r.nome}"></section>`).join("");
  const cats=["Todos",...new Set(C.produtos.map(p=>p.cat))];
