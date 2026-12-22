@@ -9,7 +9,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-conte
 .icone{background:none;border:0;color:#fff;font-size:22px;position:relative}.badge[hidden]{display:none}.badge{position:absolute;top:-8px;right:-10px;background:#f73536;color:#fff;border-radius:50%;width:19px;height:19px;font-size:11px;display:grid;place-items:center}
 .hero{min-height:100svh;background:url(assets/hero.webp) center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:110px 22px 44px;color:#fff;position:relative}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#0d1b24cc)}
-.hero>*{position:relative}.hero h1{font-size:clamp(44px,13vw,92px);line-height:.98;text-transform:uppercase;font-weight:900;letter-spacing:-1px}
+.hero>*{position:relative}.hero h1{font-size:clamp(34px,7vw,64px);margin-bottom:22px;text-shadow:0 2px 18px rgba(0,0,0,.45);line-height:.98;text-transform:uppercase;font-weight:900;letter-spacing:-1px}
 .hero p{font-size:18px;margin:16px 0 22px;max-width:520px}.btn{display:inline-block;background:#fff;color:#0d1b24;border:0;border-radius:999px;padding:15px 26px;font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:13px}
 .btn.escuro{background:#0d1b24;color:#fff}.desliza{margin-top:26px;font-size:12px;letter-spacing:3px;text-transform:uppercase;opacity:.85}
 .cena{padding:64px 22px;display:grid;gap:24px;align-items:center}.cena .vert{writing-mode:vertical-rl;letter-spacing:10px;font-weight:900;font-size:15px}
@@ -42,9 +42,9 @@ label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}input,selec
 <header><a class="logo" href="#" id="marca">NUA</a><nav><a href="#loja">Comprar tudo</a><a href="#rituais">Rituais</a><a href="#sobre">Sobre nós</a></nav>
 <div><button class="icone" onclick="abrirConta()" aria-label="Entrar">◯</button> <button class="icone" onclick="abrirSaco()" aria-label="Saco">👜<span class="badge" id="badge" hidden>0</span></button></div></header>
 
-<section class="hero" id="hero"><h1 id="heroTitulo">Sinta a água abraçar-lhe. A espuma envolver-lhe. A fragrância elevar-lhe.</h1>
-<p id="heroTexto">Cada banho molda uma nova versão de si.</p>
-<div><a class="btn" href="#loja">Explorar produtos</a><div class="desliza">Deslize para baixo ↓</div></div></section>
+<section class="hero" id="hero"><video autoplay muted loop playsinline preload="auto" poster="assets/hero.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0"><source src="https://videos.pexels.com/video-files/9474976/9474976-uhd_1440_2560_24fps.mp4" type="video/mp4"></video><h1 id="heroTitulo"> A fragrância elevar-lhe.</h1>
+ 
+<div><a class="btn" href="#loja">Explorar produtos</a> </div></section>
 
 <div id="rituais"></div>
 
@@ -65,7 +65,7 @@ label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}input,selec
 <div class="modal" id="modal"><div class="folha" id="folha"></div></div>
 
 <script>
-const PADRAO={marca:"NUA",whatsapp:"840000000",taxa:150,heroTitulo:"Sinta a água abraçar-lhe. A espuma envolver-lhe. A fragrância elevar-lhe.",heroTexto:"Cada banho molda uma nova versão de si.",sobreTexto:"Cinco fragrâncias, cinco versões de si. Escolha pelo dia que quer ter.",heroImg:"assets/hero.webp",
+const PADRAO={marca:"NUA",whatsapp:"840000000",taxa:150,heroTitulo:" A fragrância elevar-lhe.",heroTexto:"Cada banho molda uma nova versão de si.",sobreTexto:"Cinco fragrâncias, cinco versões de si. Escolha pelo dia que quer ter.",heroImg:"assets/hero.webp",
 rituais:[
  {nome:"O Desporto",vert:"DESPORTO",classe:"s1",img:"assets/desporto.png",titulo:"Gel de banho anti-bronzeado",texto:"Uma explosão refrescante de niacinamida e pantenol (vitamina B5), pele radiante e fresca, com o aroma persistente de menta gelada e citrinos."},
  {nome:"A Sábia",vert:"SÁBIA",classe:"s2",img:"assets/sabia.png",titulo:"Gel de banho limpeza profunda",texto:"Um ritual purificante de argila azul e chá verde, pele limpa e equilibrada, com o aroma quente e terroso de oud."},
@@ -138,7 +138,7 @@ aplicar();
 <script>/* SITIDY v5b */(function(){let c=document.querySelectorAll('.cena img');if(c[3]&&c[4]){let t=c[3].src;c[3].src=c[4].src;c[4].src=t;}})();</script>
 </script>
 
-<style>/* SITIDY original v7 */.hero{min-height:100svh!important;background:url(assets/hero.webp)center/cover!important;padding:110px22px44px!important}.cena img{width:min(320px,80vw)!important;height:auto!important;object-fit:contain!important;border-radius:0!important;filter:drop-shadow(0 24px 24px #0003)!important;image-rendering:auto}.card img{width:100%!important;height:190px!important;object-fit:contain!important;border-radius:0!important;filter:none!important}@media(max-width:759px){.hero{padding:110px22px44px!important}.hero h1{font-size:clamp(44px,13vw,92px)!important}.cena{padding:64px22px!important}.cena img{width:min(320px,80vw)!important;margin:0 auto!important}.card img{height:190px!important}}</style><script>/* SITIDY original v7 */(function(){let cena=['assets/desporto.png','assets/sabia.png','assets/rebelde.png','assets/amante.png','assets/sonhadora.png'];document.querySelectorAll('.cena img').forEach(function(im,i){if(cena[i])im.src=cena[i];});let cards=['assets/pacote5.png','assets/pacote4.png','assets/pacote3.png','assets/sonhadora.png','assets/amante.png','assets/rebelde.png','assets/sabia.png','assets/desporto.png'];document.querySelectorAll('.card img').forEach(function(im,i){if(cards[i])im.src=cards[i];});})();</script>
+<style>/* SITIDY original v7 */.hero{min-height:100svh!important;background:url(assets/hero.webp)center/cover!important;padding:110px22px44px!important}.cena img{width:min(320px,80vw)!important;height:auto!important;object-fit:contain!important;border-radius:0!important;filter:drop-shadow(0 24px 24px #0003)!important;image-rendering:auto}.card img{width:100%!important;height:190px!important;object-fit:contain!important;border-radius:0!important;filter:none!important}@media(max-width:759px){.hero{padding:110px22px44px!important}.hero h1{font-size:clamp(34px,7vw,64px);margin-bottom:22px;text-shadow:0 2px 18px rgba(0,0,0,.45)!important}.cena{padding:64px22px!important}.cena img{width:min(320px,80vw)!important;margin:0 auto!important}.card img{height:190px!important}}</style><script>/* SITIDY original v7 */(function(){let cena=['assets/desporto.png','assets/sabia.png','assets/rebelde.png','assets/amante.png','assets/sonhadora.png'];document.querySelectorAll('.cena img').forEach(function(im,i){if(cena[i])im.src=cena[i];});let cards=['assets/pacote5.png','assets/pacote4.png','assets/pacote3.png','assets/sonhadora.png','assets/amante.png','assets/rebelde.png','assets/sabia.png','assets/desporto.png'];document.querySelectorAll('.card img').forEach(function(im,i){if(cards[i])im.src=cards[i];});})();</script>
 
 <script>/* SITIDY Flux original v8 */(function(){let B='https://cdn.shopify.com/s/files/1/0850/2401/4548/files/';let cena=[B+'SPORT_PLP.png?v=1795689805',B+'SAGE_PLP.png?v=1795689882',B+'REBEL_PLP.png?v=1795689790',B+'LOVER_PLP.png?v=1795689979',B+'dreamer_5e8139dd-8b78-4e1e-b2c3-e642bfc1f63b.png?v=1790281609'];document.querySelectorAll('.cena img').forEach(function(im,i){if(cena[i])im.src=cena[i];});let cards=[null,null,null,cena[4],cena[3],cena[2],cena[1],cena[0]];document.querySelectorAll('.card img').forEach(function(im,i){if(cards[i])im.src=cards[i];});})();</script>
 
